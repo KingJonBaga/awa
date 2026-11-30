@@ -172,6 +172,9 @@ async function signOut() {
     // Server unreachable: still clear the token in this tab.
   }
   window.caapSession.setToken('');
+  // Drop any #section from the address so the reload opens the top of the sign-in page.
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+  window.scrollTo(0, 0);
   // Reload so no patient or caretaker data stays in memory after signing out.
   window.location.reload();
 }

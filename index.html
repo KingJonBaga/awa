@@ -35,7 +35,8 @@
   <link rel="stylesheet" href="css/polish.css">
   <link rel="stylesheet" href="css/education.css">
   <link rel="stylesheet" href="css/admin-overview.css">
-  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages-polish.css">
+  <link rel="stylesheet" href="css/booking.css">
 
   <script src="js/breakpoints.js"></script>
   <script src="js/session.js"></script>
@@ -591,7 +592,7 @@
           <button class="patient-button patient-button-light" type="button" onclick="showProfileTab('prenatal-info')"><i
               class="fa-solid fa-download"></i> Care summary</button>
           <button class="patient-button patient-button-primary" type="button"
-            onclick="showToast('Appointment requests can't be sent from this page yet.', 'patientToast')"><i
+            onclick="openBookingCard()"><i
               class="fa-regular fa-calendar-plus"></i> Book appointment</button>
         </div>
       </section>
@@ -685,9 +686,46 @@
               </div>
             </div>
           </section>
+        <section class="pov-card education-card" id="educationCard" aria-labelledby="educationTitle">
+          <div class="education-head">
+            <div>
+              <h2 id="educationTitle">Learn about your care</h2>
+              <p>Information approved by your care team.</p>
+            </div>
+            <div class="education-stage" role="group" aria-label="Choose a stage">
+              <button type="button" class="education-stage-btn active" aria-pressed="true" onclick="loadEducation('prenatal', this)">Pregnancy</button>
+              <button type="button" class="education-stage-btn" aria-pressed="false" onclick="loadEducation('postpartum', this)">After birth</button>
+            </div>
+          </div>
+          <div class="education-list" id="educationList" aria-live="polite"></div>
+        </section>
         </div>
 
         <aside class="patient-dashboard-side">
+          <section class="pov-card booking-card" id="bookingCard" aria-labelledby="bookingTitle">
+            <header class="booking-head">
+              <h2 id="bookingTitle">Book an appointment</h2>
+              <p>Pick a weekday. Times already taken are greyed out.</p>
+            </header>
+            <label class="booking-date-label">Day
+              <input type="date" id="bookingDate" onchange="loadBookingDay()">
+            </label>
+            <div class="booking-slots" id="bookingSlots" aria-live="polite"></div>
+            <label class="booking-type-label">Visit type
+              <select id="bookingType">
+                <option>Prenatal check-up</option>
+                <option>Blood pressure check</option>
+                <option>Antenatal class</option>
+                <option>Question for the care team</option>
+              </select>
+            </label>
+            <div class="booking-actions">
+              <button class="booking-confirm" id="bookingConfirm" type="button" onclick="confirmBooking()" disabled>Confirm booking</button>
+            </div>
+            <p class="booking-message" id="bookingMessage" role="status"></p>
+            <h3 class="booking-subhead">My upcoming visits</h3>
+            <div id="bookingMine"></div>
+          </section>
           <section class="next-appointment-card" id="patientAppointments">
             <div class="next-appointment-top"><span>NEXT APPOINTMENT</span><i class="fa-regular fa-calendar-check"></i>
             </div>
@@ -763,19 +801,6 @@
           </section>
         </aside>
       </div>
-      <section class="pov-card education-card" id="educationCard" aria-labelledby="educationTitle">
-        <div class="education-head">
-          <div>
-            <h2 id="educationTitle">Learn about your care</h2>
-            <p>Information approved by your care team.</p>
-          </div>
-          <div class="education-stage" role="group" aria-label="Choose a stage">
-            <button type="button" class="education-stage-btn active" aria-pressed="true" onclick="loadEducation('prenatal', this)">Pregnancy</button>
-            <button type="button" class="education-stage-btn" aria-pressed="false" onclick="loadEducation('postpartum', this)">After birth</button>
-          </div>
-        </div>
-        <div class="education-list" id="educationList" aria-live="polite"></div>
-      </section>
       <div class="app-toast" id="patientToast" role="status" aria-live="polite"></div>
     </main>
     <footer class="patient-dashboard-footer">
@@ -3122,6 +3147,7 @@
   <script src="js/dashboard.js"></script>
   <script src="js/education.js"></script>
   <script src="js/admin-overview.js"></script>
+  <script src="js/booking.js"></script>
   <!-- JS — offline outbox (IndexedDB + Web Crypto, design.md §5) -->
   <script src="js/offline-store.js"></script>
   <!-- JS — BHW sync status display (design.md §5, task 8.5) -->

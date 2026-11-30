@@ -12,6 +12,7 @@ import dashboard as dashboard_module
 import audit
 import caretaker
 import checklists as checklists_module
+import bookings as bookings_module
 import education as education_module
 import reports as reports_module
 import db as patient_db
@@ -440,6 +441,24 @@ class App:
         BHW_ONLY    = list(mothers_module.BHW_ROLES)
         BHW_MID_ROLES = list({*mothers_module.BHW_ROLES, "midwife"})
 
+        # ── Patient appointment booking (dashboard schedule) ───────────────
+
+        def availability_get(ctx):
+            result = bookings_module.availability(db, ctx["user"], ctx["query"].get("date"))
+            if "slots" not in result:
+                raise HttpError(result.get("status", 400), result["error"])
+            return 200, result
+
+        def booking_create(ctx):
+            result = bookings_module.book(db, ctx["user"], ctx["body"])
+            if "booking" not in result:
+                raise HttpError(result.get("status", 400), result["error"])
+            app.audit(ctx, "appointment_booked", f"{result['booking']['starts_on']} {result['booking']['starts_at']}")
+            return 201, {"booking": result["booking"]}
+
+        def bookings_mine(ctx):
+            return 200, {"bookings": bookings_module.my_bookings(db, ctx["user"])}
+
         # ── Education materials (Phase 10) ─────────────────────────────────
 
         def education_create(ctx):
@@ -738,6 +757,9 @@ class App:
             Route("POST",  "/api/home-visits",                 BHW_MID_ROLES,   flat_home_visit_create),
             Route("PATCH", "/api/home-visits/:id/status",      BHW_MID_ROLES,   flat_home_visit_status),
             # Checklists (Phase 4)
+            Route("GET",  "/api/bookings/availability", bookings_module.BOOKING_ROLES, availability_get),
+            Route("POST", "/api/bookings", bookings_module.BOOKING_ROLES, booking_create),
+            Route("GET",  "/api/bookings/mine", bookings_module.BOOKING_ROLES, bookings_mine),
             Route("POST", "/api/education", education_module.EDUCATION_WRITE_ROLES, education_create),
             Route("GET",  "/api/education", list(education_module.EDUCATION_STAFF_ROLES) + ["mother"], education_list),
             Route("POST", "/api/checklists",     CHECKLIST_CREATE_ROLES, checklist_create),

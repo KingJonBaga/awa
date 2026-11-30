@@ -3,7 +3,7 @@
    Loaded last so it refines the page styles. */
 
 @media (min-width: 900px) {
-  .page.app-page {
+  .page.app-page.active {
     display: grid;
     grid-template-columns: 248px minmax(0, 1fr);
     align-items: start;
@@ -125,6 +125,27 @@
   /* Keep the content from running under the sidebar edge */
   .page.app-page > .page-breadcrumb {
     padding-top: 22px;
+  }
+}
+
+/* Content beside the sidebar is narrower, so dense card grids use fewer columns. */
+@media (min-width: 900px) and (max-width: 1500px) {
+  .page.app-page .vitals-grid,
+  .page.app-page .patient-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .page.app-page .pregnancy-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .page.app-page .vital-card,
+  .page.app-page .patient-stat-card,
+  .page.app-page .pregnancy-detail-card {
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: normal;
+    letter-spacing: .03em;
   }
 }
 

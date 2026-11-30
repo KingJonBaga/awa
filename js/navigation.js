@@ -10,7 +10,7 @@ function glideTo(top) {
   const distance = top - start;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || Math.abs(distance) < 2) {
-    window.scrollTo(0, top);
+    window.scrollTo({ top, behavior: 'instant' });
     return;
   }
   const duration = Math.min(1000, 450 + Math.abs(distance) * 0.2);
@@ -18,7 +18,7 @@ function glideTo(top) {
   function step(now) {
     const t = Math.min(1, (now - startTime) / duration);
     const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease in and out
-    window.scrollTo(0, start + distance * eased);
+    window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
     if (t < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
@@ -85,6 +85,9 @@ function showPage(name) {
   }
   if (name === 'admin' && typeof loadAdminOverview === 'function') {
     loadAdminOverview();
+  }
+  if (name === 'dashboard' && typeof initBooking === 'function') {
+    initBooking();
   }
   if (name === 'bhw' && typeof updateSyncDisplay === 'function') {
     updateSyncDisplay();
