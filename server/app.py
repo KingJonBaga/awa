@@ -439,7 +439,7 @@ class App:
 
         VISIT_ROLES = [*mothers_module.BHW_ROLES, *mothers_module.CLINICAL_ROLES, *mothers_module.RHU_ROLES]
         BHW_ONLY    = list(mothers_module.BHW_ROLES)
-        BHW_MID_ROLES = list({*mothers_module.BHW_ROLES, "midwife"})
+        BHW_MID_ROLES = list({*mothers_module.BHW_ROLES, "midwife", "physician"})
 
         # ── Patient appointment booking (dashboard schedule) ───────────────
 

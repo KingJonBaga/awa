@@ -240,12 +240,12 @@ class FlatVisitEndpointTests(unittest.TestCase):
                        body={"motherId": self.mid, "scheduledFor": FUTURE})
         self.assertEqual(res.status, 401)
 
-    def test_home_visit_flat_create_physician_role_returns_403(self):
-        """Physicians may read visits but not create home visits via flat endpoint."""
+    def test_home_visit_flat_create_physician_role_is_allowed(self):
+        """Physicians may create home visits (role list updated)."""
         res = self.req("POST", "/api/home-visits",
                        token=self.tok["physician"],
                        body={"motherId": self.mid, "scheduledFor": FUTURE})
-        self.assertEqual(res.status, 403)
+        self.assertEqual(res.status, 201)
 
     def test_home_visit_flat_create_missing_mother_id_returns_400(self):
         res = self.req("POST", "/api/home-visits",
@@ -303,12 +303,12 @@ class FlatVisitEndpointTests(unittest.TestCase):
                        body={"status": "completed"})
         self.assertEqual(res.status, 401)
 
-    def test_home_visit_flat_status_physician_returns_403(self):
+    def test_home_visit_flat_status_physician_is_allowed(self):
         vid = self._create_home_visit()
         res = self.req("PATCH", f"/api/home-visits/{vid}/status",
                        token=self.tok["physician"],
                        body={"status": "completed"})
-        self.assertEqual(res.status, 403)
+        self.assertEqual(res.status, 200)
 
     # ── Audit log written on status change ────────────────────────────────────
 

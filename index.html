@@ -686,22 +686,6 @@
               </div>
             </div>
           </section>
-        <section class="pov-card education-card" id="educationCard" aria-labelledby="educationTitle">
-          <div class="education-head">
-            <div>
-              <h2 id="educationTitle">Learn about your care</h2>
-              <p>Information approved by your care team.</p>
-            </div>
-            <div class="education-stage" role="group" aria-label="Choose a stage">
-              <button type="button" class="education-stage-btn active" aria-pressed="true" onclick="loadEducation('prenatal', this)">Pregnancy</button>
-              <button type="button" class="education-stage-btn" aria-pressed="false" onclick="loadEducation('postpartum', this)">After birth</button>
-            </div>
-          </div>
-          <div class="education-list" id="educationList" aria-live="polite"></div>
-        </section>
-        </div>
-
-        <aside class="patient-dashboard-side">
           <section class="pov-card booking-card" id="bookingCard" aria-labelledby="bookingTitle">
             <header class="booking-head">
               <h2 id="bookingTitle">Book an appointment</h2>
@@ -726,6 +710,9 @@
             <h3 class="booking-subhead">My upcoming visits</h3>
             <div id="bookingMine"></div>
           </section>
+        </div>
+
+        <aside class="patient-dashboard-side">
           <section class="next-appointment-card" id="patientAppointments">
             <div class="next-appointment-top"><span>NEXT APPOINTMENT</span><i class="fa-regular fa-calendar-check"></i>
             </div>
@@ -760,6 +747,19 @@
             </ul>
           </section>
 
+        <section class="pov-card education-card" id="educationCard" aria-labelledby="educationTitle">
+          <div class="education-head">
+            <div>
+              <h2 id="educationTitle">Learn about your care</h2>
+              <p>Information approved by your care team.</p>
+            </div>
+            <div class="education-stage" role="group" aria-label="Choose a stage">
+              <button type="button" class="education-stage-btn active" aria-pressed="true" onclick="loadEducation('prenatal', this)">Pregnancy</button>
+              <button type="button" class="education-stage-btn" aria-pressed="false" onclick="loadEducation('postpartum', this)">After birth</button>
+            </div>
+          </div>
+          <div class="education-list" id="educationList" aria-live="polite"></div>
+        </section>
           <section class="patient-panel recent-activity-panel">
             <header class="patient-panel-heading">
               <div>
@@ -1641,7 +1641,7 @@
   </div>
 
 
-  <div id="page-caretaker" class="page app-page caretaker-page">
+  <div id="page-caretaker" class="page app-page caretaker-page" data-view="overview">
     <header class="app-bar">
       <a href="#" class="app-brand" onclick="showPage('login');return false;">
         <div class="app-brand-icon"><i class="fa-solid fa-heart"></i></div>
@@ -2749,16 +2749,16 @@
           <div class="account-role-filters" role="group" aria-label="Filter accounts by role">
             <button type="button" class="active" data-account-filter="all" aria-pressed="true"
               onclick="setAccountRoleFilter('all', this)">All roles</button>
-            <button type="button" data-account-filter="patient" aria-pressed="false"
-              onclick="setAccountRoleFilter('patient', this)">Patient</button>
-            <button type="button" data-account-filter="provider" aria-pressed="false"
-              onclick="setAccountRoleFilter('provider', this)">Care provider</button>
-            <button type="button" data-account-filter="nurse" aria-pressed="false"
-              onclick="setAccountRoleFilter('nurse', this)">Nurse</button>
+            <button type="button" data-account-filter="mother" aria-pressed="false"
+              onclick="setAccountRoleFilter('mother', this)">Mothers</button>
+            <button type="button" data-account-filter="physician" aria-pressed="false"
+              onclick="setAccountRoleFilter('physician', this)">Physicians</button>
+            <button type="button" data-account-filter="midwife" aria-pressed="false"
+              onclick="setAccountRoleFilter('midwife', this)">Midwives</button>
             <button type="button" data-account-filter="caretaker" aria-pressed="false"
               onclick="setAccountRoleFilter('caretaker', this)">Caretaker</button>
-            <button type="button" data-account-filter="admin" aria-pressed="false"
-              onclick="setAccountRoleFilter('admin', this)">Administrator</button>
+            <button type="button" data-account-filter="sysadmin,rhu_admin,admin" aria-pressed="false"
+              onclick="setAccountRoleFilter('sysadmin,rhu_admin,admin', this)">Administrator</button>
           </div>
         </div>
         <section class="admin-card accounts-card">
@@ -2808,11 +2808,13 @@
             </label>
             <label class="invite-field">Role
               <select id="inviteRole">
-                <option value="patient">Patient</option>
-                <option value="provider">Care provider</option>
-                <option value="nurse">Nurse</option>
+                <option value="mother">Mother</option>
+                <option value="bhw">Barangay Health Worker</option>
+                <option value="midwife">Midwife</option>
+                <option value="physician">Physician</option>
+                <option value="rhu_admin">RHU administrator</option>
+                <option value="sysadmin">System administrator</option>
                 <option value="caretaker">Caretaker</option>
-                <option value="admin">Administrator</option>
               </select>
             </label>
             <p class="account-detail-disclaimer">They set their own password with "Forgot password?" on the sign-in

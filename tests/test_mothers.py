@@ -105,11 +105,11 @@ class MothersTests(unittest.TestCase):
         self.assertEqual(self.req("GET",  "/api/mothers",   token=tok).status, 403)
         self.assertEqual(self.req("POST", "/api/mothers",   token=tok).status, 403)
 
-    def test_physician_cannot_post_mothers(self):
-        """Physician can read mothers but is not in the POST allowed-roles list (task 2.2)."""
+    def test_physician_can_post_mothers(self):
+        """Physicians may register mothers (role list updated to include physician)."""
         body = {**VALID_MOTHER, "name": "Role Restricted Test", "dateOfBirth": "1980-01-01",
                 "consentRecordedAt": "2026-11-01T08:00:00Z"}
-        self.assertEqual(self.req("POST", "/api/mothers", token=self.tok["physician"], body=body).status, 403)
+        self.assertEqual(self.req("POST", "/api/mothers", token=self.tok["physician"], body=body).status, 201)
 
     def test_physician_can_read_mothers(self):
         """Physician is in MOTHERS_ROLES so GET /api/mothers must succeed."""
@@ -132,12 +132,12 @@ class MothersTests(unittest.TestCase):
         res = self.req("POST", "/api/mothers", token=self.tok["midwife"], body=body)
         self.assertEqual(res.status, 201)
 
-    def test_physician_cannot_register_a_mother(self):
-        """Physicians may read and document but are not permitted to register mothers (task 2.2)."""
+    def test_physician_can_register_a_mother(self):
+        """Physicians may register mothers, as the role list allows."""
         body = {**VALID_MOTHER, "name": "Carla Gomez", "dateOfBirth": "1992-11-01",
                 "consentRecordedAt": "2026-10-03T08:00:00Z"}
         res = self.req("POST", "/api/mothers", token=self.tok["physician"], body=body)
-        self.assertEqual(res.status, 403)
+        self.assertEqual(res.status, 201)
 
     # ── 2.4: consent required ─────────────────────────────────────────────────
 

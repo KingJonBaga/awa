@@ -27,8 +27,8 @@ CLINICAL_ROLES = ("midwife", "physician", "nurse", "provider")
 # Roles that may read all mothers in the whole RHU
 RHU_ROLES      = ("rhu_admin", "sysadmin", "admin")
 # Roles that may register (create) a new mother record.
-# physician/nurse/provider can read and document, but not register.
-MOTHERS_WRITE_ROLES = ("bhw", "midwife", "rhu_admin", "sysadmin", "admin")
+# nurse/provider can read and document, but not register.
+MOTHERS_WRITE_ROLES = ("bhw", "midwife", "physician", "rhu_admin", "sysadmin", "admin")
 
 MOTHER_STATUS = ("prenatal", "postpartum", "closed")
 

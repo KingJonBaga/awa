@@ -17,11 +17,18 @@ function showAdminPanel(name, btn) {
 }
 
 const ACCOUNT_ROLE_LABELS = {
-  admin: 'Administrator',
+  mother: 'Mother',
+  bhw: 'Barangay Health Worker',
+  midwife: 'Midwife',
+  physician: 'Physician',
+  rhu_admin: 'RHU administrator',
+  sysadmin: 'System administrator',
+  caretaker: 'Caretaker',
+  // Older role names, kept so any old record still shows a label
+  patient: 'Patient',
   provider: 'Care provider',
   nurse: 'Nurse',
-  caretaker: 'Caretaker',
-  patient: 'Patient'
+  admin: 'Administrator'
 };
 
 function accountInitials(name) {
@@ -40,7 +47,7 @@ function filterAccounts() {
   let visibleCount = 0;
   rows.forEach(row => {
     const matchesQuery = (row.textContent + ' ' + row.dataset.accountId).toLowerCase().includes(term);
-    const matchesRole = accountRoleFilter === 'all' || row.dataset.role === accountRoleFilter;
+    const matchesRole = accountRoleFilter === 'all' || accountRoleFilter.split(',').includes(row.dataset.role);
     row.hidden = !matchesQuery || !matchesRole;
     if (!row.hidden) visibleCount++;
   });

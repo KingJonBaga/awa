@@ -142,15 +142,16 @@ function updateCaretakerUnread(messages) {
 
 // Header nav: scrolls to a card and highlights the tab. Pass null as the button to leave the tabs alone.
 function showCaretakerSection(id, button) {
+  // Each tab shows one view: Overview, Tasks or Messages.
+  const view = id === 'caretakerTasksCard' ? 'tasks' : id === 'caretakerMessagesCard' ? 'messages' : 'overview';
+  const page = document.getElementById('page-caretaker');
+  if (page) page.dataset.view = view;
   if (button) {
     document.querySelectorAll('#page-caretaker .app-nav-item').forEach(item => {
       item.classList.toggle('active', item === button);
     });
   }
-  const target = id === 'top'
-    ? document.querySelector('#page-caretaker .pov-greeting-bar')
-    : document.getElementById(id);
-  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.scrollTo(0, 0);
 }
 
 async function loadCaretakerWorkspace() {
